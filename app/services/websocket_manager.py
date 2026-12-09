@@ -72,6 +72,9 @@ class WebSocketManager:
         pid = self._participant_key(participant_id)
         return pid in self._connections.get(sid, {})
 
+    def connection_count(self) -> int:
+        return sum(len(participants) for participants in self._connections.values())
+
     async def send_personal(
         self, session_id: UUID | str, participant_id: UUID | str, event: dict[str, Any]
     ) -> None:

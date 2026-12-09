@@ -46,11 +46,6 @@ class SwitchConfigRequest(BaseModel):
     )
 
 
-@router.get("/health")
-def health() -> dict:
-    return {"status": "ok"}
-
-
 @router.get("/api/config", response_model=PublicConfigResponse)
 def public_config() -> PublicConfigResponse:
     return PublicConfigResponse(**get_config().public_dict())

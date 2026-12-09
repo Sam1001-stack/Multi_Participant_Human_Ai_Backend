@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import messages, results, sessions, voting
+from app.api import health, messages, results, sessions, voting
 from app.config import get_config
 from app.database import init_db
 from app.services.experiment_engine import experiment_engine
@@ -48,6 +48,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(health.router)
 app.include_router(sessions.router)
 app.include_router(messages.router)
 app.include_router(voting.router)

@@ -55,7 +55,8 @@ docker compose up --build
 
 API: `http://localhost:8000`  
 Docs: `http://localhost:8000/docs`  
-Health: `GET /health`
+Health JSON: `GET /health`  
+Status UI: `GET /status` (also `/health/ui`)
 
 Compose starts PostgreSQL (with healthcheck + volume) and the FastAPI app after the DB is ready.
 
