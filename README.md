@@ -207,13 +207,26 @@ pytest -q
 
 Coverage focuses on config validation, allocation, waiting room, messages, duplicate votes, tallies, ties, and final Decision Maker.
 
+## Assessment defaults (config.yml)
+
+| Knob | Value | Why |
+| --- | --- | --- |
+| `discussion_rounds` | `2` | Required by the brief |
+| `round_duration_seconds` | `60` | “Around 1 minute per round” |
+| `results_transition_seconds` | `5` | Short pause so intermediate results are readable |
+| `prevent_self_voting` | `true` | Common-sense voting rule |
+| AI strategy | `rule_based` | No external LLM; interview-explainable |
+
+Profiles under `configs/` mirror these defaults for Scenarios A/B/C.
+
 ## Implementation trade-offs
 
-- Timers and AI tasks live in-process (`asyncio`). Fine for a single-node assessment demo; a multi-worker production deploy would need a shared scheduler/lock.
+- Timers and AI tasks live in-process (`asyncio`). Fine for a single-node assessment demo; a multi-worker / serverless deploy would need a shared scheduler (or an always-on host).
 - AI is intentionally rule-based for explainability in interviews.
 - Schema creation uses `create_all` at startup (no Alembic) to keep the 4-hour scope small.
 - `GET /api/config` exposes human slot counts for waiting-room UX but never participant type maps.
+- Tie-break and final Decision Maker use alphabetical `display_name` (`Player A` < `B` < `C`).
 
 ## Related docs
 
-- `ai_prompts.md` — notes on AI-assisted development of this backend
+- `ai_prompts.md` — AI usage log (models/tools + prompt themes) required by the assessment
