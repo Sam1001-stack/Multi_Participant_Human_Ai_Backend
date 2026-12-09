@@ -10,6 +10,18 @@ Supports three YAML-configurable conditions without code changes:
 
 Human participants always see neutral identities (**Player A / B / C**). Participant types are never exposed on REST or WebSocket APIs.
 
+## Live demo
+
+| Service | URL |
+| --- | --- |
+| Frontend | https://multi-participant-human-ai-frontend.vercel.app |
+| Backend API | https://multi-participant-human-ai-backend.vercel.app |
+| API docs | https://multi-participant-human-ai-backend.vercel.app/docs |
+| Health | https://multi-participant-human-ai-backend.vercel.app/health |
+| Status UI | https://multi-participant-human-ai-backend.vercel.app/status |
+
+> Note: Vercel serverless is fine for REST demos; for reliable WebSocket timers in multi-participant runs, prefer local Docker / an always-on host.
+
 ## Architecture
 
 - **FastAPI** REST + WebSocket API
