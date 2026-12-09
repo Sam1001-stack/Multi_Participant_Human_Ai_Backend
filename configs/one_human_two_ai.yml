@@ -1,0 +1,22 @@
+experiment:
+  name: "Group Decision Experiment"
+  participants_per_session: 3
+  discussion_rounds: 2
+  round_duration_seconds: 12
+  voting_enabled: true
+  reveal_results_after_each_round: true
+  results_transition_seconds: 2
+  prevent_self_voting: true
+
+participants:
+  - id: "A"
+    type: "human"
+  - id: "B"
+    type: "ai"
+  - id: "C"
+    type: "ai"
+
+ai_agent:
+  enabled: true
+  response_delay_seconds: 1
+  message_strategy: "rule_based"
